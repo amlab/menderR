@@ -1,0 +1,35 @@
+test_that("menderNormalize is scanpy normalize_total (median of non-zero totals) + log1p", {
+  set.seed(2)
+  m <- matrix(stats::rpois(300, 2), 50)
+  m[3, ] <- 0
+  colnames(m) <- paste0("f", 1:6)
+  nm <- menderNormalize(m, chunk = 7L)
+  tot <- rowSums(m)
+  expect_equal(nm$target, stats::median(tot[tot > 0]))
+  expect_equal(unname(nm$X), unname(log1p(m * ifelse(tot > 0, nm$target / tot, 0))))
+  expect_identical(colnames(nm$X), colnames(m))
+  expect_true(all(nm$X[3, ] == 0))
+  ex <- menderNormalize(m, targetRows = 1:10, extraCols = 2L)
+  expect_equal(ex$target, stats::median(tot[1:10][tot[1:10] > 0]))
+  expect_identical(dim(ex$X), c(50L, 8L))
+  expect_true(all(ex$X[, 7:8] == 0))
+})
+
+test_that("menderPca equals prcomp up to sign, largest loading positive", {
+  set.seed(3)
+  X <- matrix(stats::rnorm(600), 100) %*% matrix(stats::rnorm(36), 6)
+  pca <- menderPca(X, 4L, chunk = 17L)
+  ref <- stats::prcomp(X, rank. = 4)
+  expect_equal(abs(unname(pca$x)), abs(unname(ref$x)), tolerance = 1e-6)
+  expect_equal(pca$variance, ref$sdev[1:4]^2, tolerance = 1e-8)
+  expect_true(all(apply(pca$rotation, 2, function(v) v[which.max(abs(v))] > 0)))
+  expect_identical(ncol(menderPca(X, 50L)$x), 5L)
+})
+
+test_that("menderNeighbors gives a symmetric connectivity matrix", {
+  set.seed(4)
+  conn <- menderNeighbors(matrix(stats::rnorm(400), 200), n_neighbors = 10)
+  expect_identical(dim(conn), c(200L, 200L))
+  expect_true(Matrix::isSymmetric(conn))
+  expect_true(all(conn@x > 0 & conn@x <= 1))
+})

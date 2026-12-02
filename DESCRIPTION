@@ -1,0 +1,38 @@
+Package: menderR
+Type: Package
+Title: Spatial Tissue Domains with MENDER in R
+Version: 0.1.0
+Authors@R: c(
+    person("Zhiyuan", "Yuan", role = c("aut", "cph"),
+           comment = "author of the original MENDER (Python), https://github.com/yuanzhiyuan/MENDER"),
+    person("Alexander", "Merleev", email = "amerleev@health.ucdavis.edu",
+           role = c("aut", "cre"), comment = "R port"))
+Description: An R port of MENDER v1.0 by Zhiyuan Yuan
+    (<https://github.com/yuanzhiyuan/MENDER>; Yuan Z. et al., Nature
+    Communications 15, 2024, <doi:10.1038/s41467-023-44367-9>), a fast and
+    scalable method for the identification of tissue structures (spatial
+    domains) in spatial omics data. The method and its design belong to the
+    original MENDER; this package reimplements it in R. Multi-scale cell type neighbourhood representations are computed
+    exactly as MENDER computes them; normalisation, principal components, the
+    UMAP neighbour graph and Leiden clustering with the MENDER resolution
+    search follow scanpy and leidenalg as MENDER calls them.
+License: MIT + file LICENSE
+URL: https://github.com/yuanzhiyuan/MENDER
+Encoding: UTF-8
+Depends:
+    R (>= 4.1.0)
+Imports:
+    dbscan,
+    igraph (>= 2.1.0),
+    Matrix,
+    methods,
+    RcppHNSW,
+    stats,
+    uwot (>= 0.2.0)
+Suggests:
+    leidenbase,
+    mclust,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.0.0
