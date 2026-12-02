@@ -23,10 +23,6 @@ remotes::install_github("amlab/menderR")
 install.packages("leidenbase")   # recommended: the Leiden of MENDER
 ```
 
-While the repository is private, installation needs a GitHub token with
-access to it: `Sys.setenv(GITHUB_PAT = "<token>")` before `install_github()`
-(or `usethis::create_github_token()` + `gitcreds::gitcreds_set()`).
-
 From a local copy of the source:
 
 ```r
